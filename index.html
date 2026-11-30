@@ -3,138 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GreenGrocer - Smart Shop Management</title>
+<title>GreenGrocer | Every Shop Deserves Intelligence</title>
 
 <style>
-:root{
- --green:#456b58;
- --green2:#6f927b;
- --pale:#edf4ed;
- --pink:#f6e4e8;
- --bg:#f7faf7;
- --ink:#26372e;
- --muted:#77847b;
- --line:#e4ebe5;
- --red:#c44d55;
- --gold:#d7ae69;
+:root {
+  --green:#456b57;
+  --dark:#294b3b;
+  --light:#edf3ed;
+  --pink:#f7e7e9;
+  --gold:#c49b55;
+  --white:#fff;
+  --text:#29372f;
+  --muted:#78847c;
+  --danger:#bd5555;
+  --shadow:0 5px 22px rgba(40,70,50,.08);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f7f8f5;
+  color:var(--text);
+}
 button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-.shell{display:flex;min-height:100vh}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* Registration */
+#login{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:linear-gradient(135deg,#eaf1e9,#f8e9ec);
+}
+.login-card{
+  background:white;
+  padding:35px;
+  border-radius:22px;
+  width:100%;
+  max-width:420px;
+  box-shadow:var(--shadow);
+}
+.logo{
+  font-size:27px;
+  font-weight:800;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.tagline{color:var(--muted);margin-bottom:25px}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input,select{
+  width:100%;
+  padding:12px;
+  border:1px solid #dce4dc;
+  border-radius:9px;
+  outline:none;
+  background:white;
+}
+input:focus,select:focus{border-color:var(--green)}
+.primary{
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:bold;
+}
+.primary:hover{background:var(--dark)}
+.full{width:100%}
+.error{color:var(--danger);font-size:13px;margin-top:10px}
+
+/* Application layout */
+#app{display:none;min-height:100vh}
 .sidebar{
- width:235px;background:white;border-right:1px solid var(--line);
- padding:24px 16px;position:fixed;inset:0 auto 0 0;
- display:flex;flex-direction:column;z-index:5
+  position:fixed;
+  top:0;left:0;bottom:0;
+  width:235px;
+  background:#fff;
+  padding:24px 17px;
+  box-shadow:var(--shadow);
+  z-index:5;
 }
-.brand{display:flex;align-items:center;gap:11px;padding:5px 9px 28px}
-.logo{width:43px;height:43px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:24px}
-.brand b{font-size:19px;color:var(--green);display:block}
-.brand small{font-size:11px;color:var(--muted)}
-.nav-label{font-size:10px;letter-spacing:1.5px;color:#9aa69d;padding:12px}
-.nav{display:grid;gap:7px}
+.brand{font-size:23px;font-weight:800;color:var(--green);margin:4px 8px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:5px}
+.nav{margin-top:35px;display:grid;gap:9px}
 .nav button{
- background:transparent;color:#65746a;text-align:left;padding:12px;
- border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:bold
+  border:0;
+  background:transparent;
+  padding:14px;
+  text-align:left;
+  border-radius:10px;
+  color:#56665b;
+  font-weight:600;
 }
-.nav button.active,.nav button:hover{background:var(--pale);color:var(--green)}
-.nav .ico{width:22px;text-align:center;font-size:18px}
-.side-bottom{margin-top:auto;background:var(--pink);padding:16px;border-radius:15px;font-size:12px}
-.side-bottom p{margin:5px 0 0;color:#796b70}
-.main{margin-left:235px;width:calc(100% - 235px);padding:27px 32px 50px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.topbar h1{font-size:25px;margin:3px 0}
-.topbar small{color:var(--muted)}
-.profile{display:flex;align-items:center;gap:10px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-weight:bold;color:#865a66}
+.nav button.active,.nav button:hover{
+  background:var(--light);
+  color:var(--dark);
+}
+.main{margin-left:235px;padding:27px;max-width:1600px}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:25px;
+}
+.topbar h2{margin:0;font-size:24px}
+.profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:white;
+  padding:8px 13px;
+  border-radius:30px;
+}
+.avatar{
+  background:var(--pink);
+  color:var(--green);
+  border-radius:50%;
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  font-weight:bold;
+}
 .page{display:none}
 .page.active{display:block}
-.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.page-head h2{font-size:22px;margin:0}
-.page-head p{font-size:13px;color:var(--muted);margin:3px 0}
-.btn{background:var(--green);color:white;padding:10px 15px;border-radius:10px;font-weight:bold}
-.btn.light{background:var(--pale);color:var(--green)}
-.btn.pink{background:var(--pink);color:#865a66}
-.btn.danger{background:#fff0f0;color:var(--red)}
-.panel,.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 25px #304b3809}
-.panel h3{font-size:15px;margin:0 0 14px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:25px;margin-top:9px}
-.stat-icon{float:right;background:var(--pale);padding:9px;border-radius:10px}
-.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.quick button{background:#f7faf7;color:var(--green);padding:15px;text-align:left;border-radius:12px;font-weight:bold}
-.quick span{display:block;font-size:20px;margin-bottom:5px}
-.assistant{background:linear-gradient(120deg,#edf4ed,#f9eaf0);padding:18px;border-radius:17px;margin-bottom:18px;border:1px solid #e7e9df}
-.assistant-head{display:flex;justify-content:space-between;align-items:center}
-.assistant-head h3{margin:0}
-.assistant-head small{color:var(--muted)}
-.chat-log{height:105px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0}
-.bubble{background:white;padding:9px 12px;border-radius:12px;max-width:85%;font-size:13px}
-.bubble.user{align-self:flex-end;background:var(--green);color:white}
-.assistant-input{display:flex;gap:8px}
-.assistant-input input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px}
-.mic{background:var(--pink);border-radius:10px;width:44px;font-size:18px}
-.field label{display:block;font-size:11px;font-weight:bold;color:var(--muted);margin-bottom:5px}
-.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;outline:none}
-.form-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+h3{margin-top:0}
+.muted{color:var(--muted);font-size:13px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.card{
+  background:white;
+  border-radius:15px;
+  padding:19px;
+  box-shadow:var(--shadow);
+  margin-bottom:17px;
+}
+.metric-label{color:var(--muted);font-size:13px}
+.metric-value{font-size:25px;font-weight:800;margin-top:10px;color:var(--dark)}
+.metric-icon{font-size:22px;margin-bottom:12px}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:22px 0 13px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  align-items:end;
+}
+.form-grid .field{margin:0}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{
+  padding:13px 11px;
+  border-bottom:1px solid #edf0ed;
+  text-align:left;
+  font-size:13px;
+}
+th{background:#f5f8f4;color:#647269}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #edf1ed;font-size:12px}
-th{background:#fafcfa;color:#89958c;font-size:10px;text-transform:uppercase;letter-spacing:.6px}
-.pill{padding:4px 8px;border-radius:20px;background:var(--pale);color:var(--green);font-size:10px;font-weight:bold}
-.pill.low{background:#fff0e5;color:#ad6c35}
-.pill.out{background:#fff0f0;color:var(--red)}
-.empty{text-align:center;color:#9aa69d;padding:25px}
-.notice{padding:11px;background:#fff7e9;color:#916c31;border-radius:10px;font-size:12px;margin:12px 0}
-.section-gap{margin-top:17px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
-.tabs button{padding:9px 14px;border-radius:9px;background:#f0f4f0;color:#637368;font-size:12px;font-weight:bold}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.tabs button{
+  border:1px solid #dce5dc;
+  background:white;
+  color:var(--green);
+  padding:9px 13px;
+  border-radius:8px;
+}
 .tabs button.active{background:var(--green);color:white}
-.filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}
-.filter-row .field{min-width:145px}
-.summary-strip{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
-.summary-chip{background:var(--pale);padding:10px 13px;border-radius:10px;font-size:12px}
-.summary-chip b{font-size:15px;color:var(--green)}
-.forecast{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.forecast-item{background:#f7faf7;padding:13px;border-radius:11px;font-size:12px}
-.forecast-item b{display:block;margin-bottom:4px}
-.login{position:fixed;inset:0;background:#f4f8f3;z-index:20;display:grid;place-items:center;padding:20px}
-.login-card{background:white;padding:30px;border-radius:22px;width:min(430px,100%)}
-.login-brand{text-align:center;margin-bottom:20px}
-.login-brand .logo{margin:auto;width:58px;height:58px;font-size:29px}
-.login-brand h2{color:var(--green);margin:10px 0 0}
-.login-brand p{color:var(--muted);font-size:12px}
-.login-card .field{margin:13px 0}
-.login-card .btn{width:100%;margin-top:8px}
-.error{color:var(--red);font-size:11px;min-height:16px}
-.toast{position:fixed;right:20px;bottom:20px;background:#26372e;color:white;padding:13px 17px;border-radius:11px;z-index:30;max-width:330px}
-.hidden{display:none!important}
-.muted{color:var(--muted)}
+.small-btn{
+  padding:7px 10px;
+  border:0;
+  background:var(--light);
+  color:var(--dark);
+  border-radius:7px;
+}
+.danger-btn{background:#faeeee;color:var(--danger)}
+.ai-box{background:linear-gradient(120deg,#edf4ed,#f9ecee)}
+.chat-log{
+  height:260px;
+  overflow-y:auto;
+  padding:12px;
+  background:#fbfcfa;
+  border-radius:10px;
+  margin:12px 0;
+}
+.message{
+  padding:10px 13px;
+  border-radius:12px;
+  margin:8px 0;
+  max-width:85%;
+  font-size:14px;
+  line-height:1.5;
+  white-space:pre-wrap;
+}
+.bot{background:#eaf1e9}
+.user{background:#f7e7e9;margin-left:auto}
+.chat-controls{display:flex;gap:8px}
+.chat-controls input{flex:1;min-width:0}
+.status{font-size:12px;color:var(--muted)}
+.toast{
+  position:fixed;
+  bottom:20px;right:20px;
+  background:#294b3b;
+  color:white;
+  padding:13px 18px;
+  border-radius:10px;
+  display:none;
+  z-index:20;
+  box-shadow:var(--shadow);
+}
+.badge{
+  background:#edf4ed;
+  color:var(--green);
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+}
 @media(max-width:900px){
- .cards{grid-template-columns:repeat(2,1fr)}
- .form-row{grid-template-columns:repeat(2,1fr)}
- .sidebar{width:205px}
- .main{margin-left:205px;width:calc(100% - 205px);padding:20px}
+  .sidebar{width:190px}
+  .main{margin-left:190px;padding:18px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
- .sidebar{position:fixed;inset:auto 0 0;width:100%;height:68px;padding:5px 7px;border-top:1px solid var(--line);display:block}
- .brand,.nav-label,.side-bottom{display:none}
- .nav{grid-template-columns:repeat(5,1fr);display:grid;gap:2px}
- .nav button{padding:6px 2px;flex-direction:column;justify-content:center;gap:1px;font-size:9px}
- .nav .ico{font-size:18px}
- .main{margin:0;width:100%;padding:17px 13px 90px}
- .topbar h1{font-size:21px}
- .profile>div:last-child{display:none}
- .grid2{grid-template-columns:1fr}
- .cards{gap:8px}
- .stat{padding:12px}
- .stat strong{font-size:20px}
- .form-row{grid-template-columns:repeat(2,1fr)}
- .forecast{grid-template-columns:1fr}
- .page-head{align-items:flex-start}
+  .sidebar{
+    position:sticky;
+    top:0;
+    width:100%;
+    height:auto;
+    padding:12px;
+  }
+  .brand{font-size:19px}
+  .brand small{display:none}
+  .nav{
+    display:flex;
+    gap:5px;
+    margin-top:10px;
+    overflow-x:auto;
+  }
+  .nav button{padding:10px;font-size:12px;white-space:nowrap}
+  .main{margin:0;padding:14px}
+  .topbar h2{font-size:20px}
+  .profile{font-size:12px}
+  .form-grid{grid-template-columns:1fr}
+  .grid{gap:10px}
+  .card{padding:14px}
+  .metric-value{font-size:21px}
 }
 </style>
 </head>
@@ -142,736 +266,750 @@ th{background:#fafcfa;color:#89958c;font-size:10px;text-transform:uppercase;lett
 <body>
 
 <!-- REGISTRATION -->
-<div class="login" id="login">
- <div class="login-card">
-  <div class="login-brand">
-   <div class="logo">🌿</div>
-   <h2>GreenGrocer</h2>
-   <p>Every Shop Deserves Intelligence</p>
+<section id="login">
+  <div class="login-card">
+    <div class="logo">🌿 GreenGrocer</div>
+    <div class="tagline">Every Shop Deserves Intelligence</div>
+
+    <form onsubmit="register(event)">
+      <div class="field">
+        <label>Full Name *</label>
+        <input id="regName" type="text" placeholder="Enter your full name" required>
+      </div>
+      <div class="field">
+        <label>Email (Optional)</label>
+        <input id="regEmail" type="email" placeholder="Enter email address">
+      </div>
+      <div class="field">
+        <label>Mobile Number *</label>
+        <input id="regMobile" type="tel" inputmode="numeric"
+          maxlength="10" placeholder="10-digit mobile number" required>
+      </div>
+      <button class="primary full" type="submit">Get Started →</button>
+      <div id="loginError" class="error"></div>
+    </form>
+    <p class="muted">A simple and smarter way to manage your shop.</p>
   </div>
-  <div class="field">
-   <label>FULL NAME *</label>
-   <input id="regName" placeholder="Enter your name">
-  </div>
-  <div class="field">
-   <label>EMAIL (OPTIONAL)</label>
-   <input id="regEmail" type="email" placeholder="Enter email">
-  </div>
-  <div class="field">
-   <label>MOBILE NUMBER *</label>
-   <input id="regMobile" type="tel" inputmode="numeric" maxlength="10"
-    placeholder="10-digit mobile number"
-    oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
-  </div>
-  <div class="error" id="loginError"></div>
-  <button class="btn" onclick="register()">Get Started →</button>
-  <p class="muted" style="font-size:11px;text-align:center">No OTP required</p>
- </div>
+</section>
+
+<!-- APPLICATION -->
+<div id="app">
+
+  <aside class="sidebar">
+    <div class="brand">🌿 GreenGrocer
+      <small>Every Shop Deserves Intelligence</small>
+    </div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard" onclick="go('dashboard')">▦ Dashboard</button>
+      <button data-page="sales" onclick="go('sales')">↗ Sales</button>
+      <button data-page="stock" onclick="go('stock')">▤ Stock</button>
+      <button data-page="udhaar" onclick="go('udhaar')">₹ Udhaar</button>
+      <button data-page="reports" onclick="go('reports')">▥ Reports</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="greeting">Welcome!</h2>
+        <div class="muted" id="todayLabel"></div>
+      </div>
+      <div class="profile">
+        <div class="avatar" id="avatar">A</div>
+        <span id="profileName">Shop Owner</span>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="section-head">
+        <div>
+          <h3>Shop Overview</h3>
+          <div class="muted">Your business at a glance</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="metric-icon">💰</div>
+          <div class="metric-label">Today's Sales</div>
+          <div class="metric-value" id="dashToday">₹0</div>
+        </div>
+        <div class="card">
+          <div class="metric-icon">🧾</div>
+          <div class="metric-label">Today's Transactions</div>
+          <div class="metric-value" id="dashSaleCount">0</div>
+        </div>
+        <div class="card">
+          <div class="metric-icon">📦</div>
+          <div class="metric-label">Products in Stock</div>
+          <div class="metric-value" id="dashProducts">0</div>
+        </div>
+        <div class="card">
+          <div class="metric-icon">⚠️</div>
+          <div class="metric-label">Low Stock Items</div>
+          <div class="metric-value" id="dashLow">0</div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="card">
+          <div class="metric-label">Outstanding Udhaar</div>
+          <div class="metric-value" id="dashCredit">₹0</div>
+        </div>
+        <div class="card">
+          <div class="metric-label">ShopAI Assistant</div>
+          <div style="margin-top:10px;color:var(--green);font-weight:bold">Your smart shop companion</div>
+          <div class="muted">Ask about sales, stock and shop activity.</div>
+        </div>
+      </div>
+
+      <div class="card ai-box">
+        <h3>🤖 ShopAI Assistant</h3>
+        <p class="muted">Type or speak a command. Try "Open Stock" or "Show Daily Sales".</p>
+        <div id="chatLog" class="chat-log">
+          <div class="message bot">Hello! I'm ShopAI. How can I help manage your shop today?</div>
+        </div>
+        <div class="chat-controls">
+          <input id="aiInput" placeholder="Ask ShopAI something..."
+            onkeydown="if(event.key==='Enter')sendAI()">
+          <button class="primary" onclick="sendAI()">Send</button>
+          <button class="small-btn" onclick="listenAI()" title="Voice input">🎙️</button>
+        </div>
+        <div class="status" id="aiStatus">Voice input requires browser microphone permission.</div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Sales</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Quantity</th><th>Amount</th><th>Date & Time</th></tr></thead>
+            <tbody id="recentSales"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALES -->
+    <section class="page" id="page-sales">
+      <h3>Sales Management</h3>
+      <div class="card">
+        <h3>Record a Sale</h3>
+        <form onsubmit="recordSale(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>Product Name</label>
+              <input id="saleProduct" list="productList" placeholder="Exact product name" required>
+              <datalist id="productList"></datalist>
+            </div>
+            <div class="field">
+              <label>Quantity</label>
+              <input id="saleQty" type="number" min="1" step="1" required>
+            </div>
+            <div class="field">
+              <label>Total Selling Price (₹)</label>
+              <input id="saleAmount" type="number" min="0.01" step="0.01" required>
+            </div>
+          </div>
+          <button class="primary" style="margin-top:15px">Record Sale</button>
+        </form>
+        <p class="muted">Stock is automatically reduced when a valid sale is recorded.</p>
+      </div>
+
+      <div class="card">
+        <h3>Sales Ledger</h3>
+        <div class="tabs">
+          <button class="active" data-tab="daily" onclick="salesTab('daily')">Daily Sales</button>
+          <button data-tab="monthly" onclick="salesTab('monthly')">Monthly Sales</button>
+          <button data-tab="datewise" onclick="salesTab('datewise')">Date-wise History</button>
+          <button data-tab="all" onclick="salesTab('all')">All Sales</button>
+        </div>
+
+        <div id="sales-daily">
+          <div class="grid">
+            <div class="card"><div class="metric-label">Today's Transactions</div><div class="metric-value" id="dailyCount">0</div></div>
+            <div class="card"><div class="metric-label">Today's Revenue</div><div class="metric-value" id="dailyRevenue">₹0</div></div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Product</th><th>Quantity</th><th>Amount</th><th>Date & Time</th></tr></thead>
+            <tbody id="dailyTable"></tbody>
+          </table></div>
+        </div>
+
+        <div id="sales-monthly" class="hidden">
+          <div class="grid">
+            <div class="card"><div class="metric-label">Transactions</div><div class="metric-value" id="monthCount">0</div></div>
+            <div class="card"><div class="metric-label">Revenue</div><div class="metric-value" id="monthRevenue">₹0</div></div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Month</th><th>Transactions</th><th>Revenue</th><th>Action</th></tr></thead>
+            <tbody id="monthlyTable"></tbody>
+          </table></div>
+        </div>
+
+        <div id="sales-datewise" class="hidden">
+          <div class="field" style="max-width:260px">
+            <label>Select Date</label>
+            <input type="date" id="historyDate" onchange="openDate()">
+          </div>
+          <div class="metric-label" id="historyCount">0 transactions</div>
+          <div class="metric-value" id="historyRevenue">₹0</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Product</th><th>Quantity</th><th>Amount</th><th>Date & Time</th></tr></thead>
+            <tbody id="historyTable"></tbody>
+          </table></div>
+        </div>
+
+        <div id="sales-all" class="hidden">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Product</th><th>Quantity</th><th>Amount</th><th>Date & Time</th></tr></thead>
+            <tbody id="allSalesTable"></tbody>
+          </table></div>
+          <button class="small-btn" onclick="exportCSV()">Export Sales CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOCK -->
+    <section class="page" id="page-stock">
+      <h3>Stock Management</h3>
+      <div class="card">
+        <h3>Add or Update Stock</h3>
+        <form onsubmit="addStock(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>Product Name</label>
+              <input id="stockName" required placeholder="Product name">
+            </div>
+            <div class="field">
+              <label>Quantity to Add</label>
+              <input id="stockQty" type="number" min="1" step="1" required>
+            </div>
+            <div class="field">
+              <label>Cost per Unit (₹)</label>
+              <input id="stockCost" type="number" min="0" step="0.01" required>
+            </div>
+          </div>
+          <button class="primary" style="margin-top:15px">Save Stock</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Available Inventory</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Product</th><th>Available Quantity</th><th>Cost per Unit</th><th>Status</th></tr></thead>
+          <tbody id="stockTable"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>📊 Stock Prediction</h3>
+        <p class="muted">Estimates are based on recorded sales from the last 30 days.</p>
+        <div id="forecast"></div>
+      </div>
+    </section>
+
+    <!-- UDHAAR -->
+    <section class="page" id="page-udhaar">
+      <h3>Udhaar Management</h3>
+      <div class="card">
+        <h3>Add Customer Credit</h3>
+        <form onsubmit="addCredit(event)">
+          <div class="form-grid">
+            <div class="field"><label>Customer Name</label><input id="creditName" required></div>
+            <div class="field"><label>Mobile Number</label><input id="creditMobile" inputmode="numeric" maxlength="10" required></div>
+            <div class="field"><label>Credit Amount (₹)</label><input id="creditAmount" type="number" min="0.01" step="0.01" required></div>
+          </div>
+          <button class="primary" style="margin-top:15px">Add Udhaar</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Customer Credit Ledger</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Customer</th><th>Mobile</th><th>Credit</th><th>Outstanding</th><th>Action</th></tr></thead>
+          <tbody id="creditTable"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" id="page-reports">
+      <h3>Business Reports</h3>
+      <div class="grid">
+        <div class="card"><div class="metric-label">Total Revenue</div><div class="metric-value" id="reportRevenue">₹0</div></div>
+        <div class="card"><div class="metric-label">Transactions</div><div class="metric-value" id="reportTransactions">0</div></div>
+        <div class="card"><div class="metric-label">Units Sold</div><div class="metric-value" id="reportUnits">0</div></div>
+        <div class="card"><div class="metric-label">Inventory Units</div><div class="metric-value" id="reportInventory">0</div></div>
+      </div>
+      <div class="card">
+        <h3>Daily Summary</h3>
+        <div id="reportDaily"></div>
+      </div>
+      <div class="card">
+        <h3>Monthly Summary</h3>
+        <div id="reportMonthly"></div>
+      </div>
+      <button class="primary" onclick="exportCSV()">Download Sales CSV</button>
+    </section>
+
+  </main>
 </div>
 
-<div class="shell">
-
-<!-- SIDEBAR: ONLY FIVE MAIN BUTTONS -->
-<aside class="sidebar">
- <div class="brand">
-  <div class="logo">🌿</div>
-  <div><b>GreenGrocer</b><small>Smart Shop Management</small></div>
- </div>
- <div class="nav-label">MAIN MENU</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ico">⌂</span>Dashboard</button>
-  <button data-page="sales" onclick="go('sales',this)"><span class="ico">▤</span>Sales</button>
-  <button data-page="stock" onclick="go('stock',this)"><span class="ico">▦</span>Stock</button>
-  <button data-page="udhaar" onclick="go('udhaar',this)"><span class="ico">♧</span>Udhaar</button>
-  <button data-page="reports" onclick="go('reports',this)"><span class="ico">▥</span>Reports</button>
- </nav>
- <div class="side-bottom"><b>🌱 Grow with confidence</b><p>Every shop deserves intelligence.</p></div>
-</aside>
-
-<main class="main">
-
-<header class="topbar">
- <div>
-  <small id="todayLabel">YOUR SHOP OVERVIEW</small>
-  <h1 id="greeting">Welcome!</h1>
- </div>
- <div class="profile">
-  <div class="avatar" id="avatar">G</div>
-  <div><b id="profileName">Shop Owner</b><small class="muted">Shop account</small></div>
- </div>
-</header>
-
-<!-- DASHBOARD -->
-<section class="page active" id="page-dashboard">
-
- <div class="assistant">
-  <div class="assistant-head">
-   <div><h3>✨ ShopAI Assistant</h3><small>Speak or type to manage your shop</small></div>
-   <span class="pill">VOICE + TEXT</span>
-  </div>
-  <div class="chat-log" id="chatLog">
-   <div class="bubble">Hello! I can open your sections, check inventory, record sales and show your sales history.</div>
-  </div>
-  <div class="assistant-input">
-   <input id="aiInput" placeholder="Try: sell 2 rice for 120" onkeydown="if(event.key==='Enter')sendAI()">
-   <button class="mic" onclick="listenAI()">🎙️</button>
-   <button class="btn" onclick="sendAI()">Send</button>
-  </div>
-  <small class="muted">Try: Open Stock · Show Daily Sales · Show Monthly Sales · Sell 2 rice for 120</small>
- </div>
-
- <div class="cards">
-  <div class="stat"><span class="stat-icon">₹</span><small>Today's Sales</small><strong id="dashToday">₹0</strong><small id="dashSaleCount">0 transactions</small></div>
-  <div class="stat"><span class="stat-icon">▦</span><small>Products</small><strong id="dashProducts">0</strong><small>Inventory products</small></div>
-  <div class="stat"><span class="stat-icon">!</span><small>Low Stock</small><strong id="dashLow">0</strong><small>Need attention</small></div>
-  <div class="stat"><span class="stat-icon">♧</span><small>Udhaar Balance</small><strong id="dashCredit">₹0</strong><small>Pending credit</small></div>
- </div>
-
- <div class="grid2">
-  <div class="panel">
-   <h3>Recent Sales</h3>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Product</th><th>Quantity</th><th>Total</th><th>Time</th></tr></thead>
-     <tbody id="recentSales"></tbody>
-    </table>
-   </div>
-  </div>
-  <div class="panel">
-   <h3>Quick Actions</h3>
-   <div class="quick">
-    <button onclick="go('sales')"><span>🧾</span>Record Sale</button>
-    <button onclick="go('stock')"><span>📦</span>Add Stock</button>
-    <button onclick="go('udhaar')"><span>🤝</span>Add Udhaar</button>
-    <button onclick="go('reports')"><span>📊</span>Reports</button>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- SALES -->
-<section class="page" id="page-sales">
- <div class="page-head">
-  <div><h2>Sales Management</h2><p>All sales are automatically connected to your stock.</p></div>
- </div>
-
- <div class="panel">
-  <h3>Record a Sale</h3>
-  <div class="form-row">
-   <div class="field"><label>PRODUCT NAME</label><input id="saleProduct" list="productList" placeholder="Product name"><datalist id="productList"></datalist></div>
-   <div class="field"><label>QUANTITY</label><input id="saleQty" type="number" min="1" placeholder="Quantity"></div>
-   <div class="field"><label>TOTAL PRICE (₹)</label><input id="saleAmount" type="number" min="0.01" step="0.01" placeholder="Total price"></div>
-   <div class="field" style="display:flex;align-items:end"><button class="btn" style="width:100%" onclick="recordSale()">Save Sale</button></div>
-  </div>
-  <div class="notice">Stock is checked before every sale. An unavailable product or insufficient quantity will not be recorded.</div>
- </div>
-
- <!-- RESTORED DAILY / MONTHLY / DATE-WISE / ALL VIEWS -->
- <div class="panel section-gap">
-  <h3>Sales History</h3>
-  <div class="tabs">
-   <button class="active" data-tab="daily" onclick="salesTab('daily',this)">Daily Sales</button>
-   <button data-tab="monthly" onclick="salesTab('monthly',this)">Monthly Sales</button>
-   <button data-tab="datewise" onclick="salesTab('datewise',this)">Date-wise History</button>
-   <button data-tab="all" onclick="salesTab('all',this)">All Sales</button>
-  </div>
-
-  <!-- DAILY -->
-  <div id="sales-daily" class="sales-view">
-   <div class="summary-strip">
-    <div class="summary-chip">Today's transactions: <b id="dailyCount">0</b></div>
-    <div class="summary-chip">Today's revenue: <b id="dailyRevenue">₹0</b></div>
-   </div>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Date</th><th>Transactions</th><th>Units Sold</th><th>Total Revenue</th><th>View</th></tr></thead>
-     <tbody id="dailyTable"></tbody>
-    </table>
-   </div>
-  </div>
-
-  <!-- MONTHLY -->
-  <div id="sales-monthly" class="sales-view hidden">
-   <div class="summary-strip">
-    <div class="summary-chip">Months recorded: <b id="monthCount">0</b></div>
-    <div class="summary-chip">Total revenue: <b id="monthRevenue">₹0</b></div>
-   </div>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Month</th><th>Transactions</th><th>Units Sold</th><th>Total Revenue</th><th>View</th></tr></thead>
-     <tbody id="monthlyTable"></tbody>
-    </table>
-   </div>
-  </div>
-
-  <!-- DATE WISE -->
-  <div id="sales-datewise" class="sales-view hidden">
-   <div class="filter-row">
-    <div class="field"><label>SELECT DATE</label><input type="date" id="historyDate" onchange="renderDateHistory()"></div>
-    <button class="btn" onclick="renderDateHistory()">Show History</button>
-   </div>
-   <div class="summary-strip">
-    <div class="summary-chip">Transactions: <b id="historyCount">0</b></div>
-    <div class="summary-chip">Revenue: <b id="historyRevenue">₹0</b></div>
-   </div>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Time</th><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr></thead>
-     <tbody id="historyTable"></tbody>
-    </table>
-   </div>
-  </div>
-
-  <!-- ALL SALES -->
-  <div id="sales-all" class="sales-view hidden">
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Date & Time</th><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr></thead>
-     <tbody id="allSalesTable"></tbody>
-    </table>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- STOCK -->
-<section class="page" id="page-stock">
- <div class="page-head"><div><h2>Stock Management</h2><p>Manage products and available quantities.</p></div></div>
- <div class="panel">
-  <h3>Add or Update Stock</h3>
-  <div class="form-row">
-   <div class="field"><label>PRODUCT NAME</label><input id="stockName" placeholder="Product name"></div>
-   <div class="field"><label>QUANTITY</label><input id="stockQty" type="number" min="1" placeholder="Quantity"></div>
-   <div class="field"><label>UNIT COST (₹)</label><input id="stockCost" type="number" min="0" placeholder="Cost"></div>
-   <div class="field" style="display:flex;align-items:end"><button class="btn" style="width:100%" onclick="addStock()">Add Stock</button></div>
-  </div>
- </div>
- <div class="panel">
-  <h3>Available Inventory</h3>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>Product</th><th>Available Quantity</th><th>Unit Cost</th><th>Status</th><th>Action</th></tr></thead>
-    <tbody id="stockTable"></tbody>
-   </table>
-  </div>
- </div>
- <div class="panel">
-  <h3>📈 Stock Prediction</h3>
-  <p class="muted" style="font-size:12px">Prediction is based on current quantity and recorded sales from the last 30 days.</p>
-  <div class="forecast" id="forecast"></div>
- </div>
-</section>
-
-<!-- UDHAAR -->
-<section class="page" id="page-udhaar">
- <div class="page-head"><div><h2>Customer Udhaar</h2><p>Manage customer credit and repayments.</p></div></div>
- <div class="panel">
-  <h3>Add Customer Credit</h3>
-  <div class="form-row">
-   <div class="field"><label>CUSTOMER NAME</label><input id="creditName" placeholder="Customer name"></div>
-   <div class="field"><label>MOBILE NUMBER</label><input id="creditMobile" inputmode="numeric" maxlength="10" placeholder="Optional"></div>
-   <div class="field"><label>AMOUNT (₹)</label><input id="creditAmount" type="number" min="0.01" placeholder="Amount"></div>
-   <div class="field" style="display:flex;align-items:end"><button class="btn" style="width:100%" onclick="addCredit()">Add Credit</button></div>
-  </div>
- </div>
- <div class="panel">
-  <h3>Customer Records</h3>
-  <div class="table-wrap">
-   <table><thead><tr><th>Customer</th><th>Mobile</th><th>Balance</th><th>Action</th></tr></thead><tbody id="creditTable"></tbody></table>
-  </div>
- </div>
-</section>
-
-<!-- REPORTS -->
-<section class="page" id="page-reports">
- <div class="page-head">
-  <div><h2>Business Reports</h2><p>Understand your shop's performance.</p></div>
-  <button class="btn light" onclick="exportCSV('sales')">Export Sales</button>
- </div>
- <div class="cards">
-  <div class="stat"><small>Total Revenue</small><strong id="reportRevenue">₹0</strong></div>
-  <div class="stat"><small>Transactions</small><strong id="reportTransactions">0</strong></div>
-  <div class="stat"><small>Units Sold</small><strong id="reportUnits">0</strong></div>
-  <div class="stat"><small>Inventory Units</small><strong id="reportInventory">0</strong></div>
- </div>
- <div class="grid2">
-  <div class="panel">
-   <h3>Daily Summary</h3>
-   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Transactions</th><th>Revenue</th></tr></thead><tbody id="reportDaily"></tbody></table></div>
-  </div>
-  <div class="panel">
-   <h3>Monthly Summary</h3>
-   <div class="table-wrap"><table><thead><tr><th>Month</th><th>Transactions</th><th>Revenue</th></tr></thead><tbody id="reportMonthly"></tbody></table></div>
-  </div>
- </div>
- <div class="panel">
-  <h3>Inventory Export</h3>
-  <button class="btn light" onclick="exportCSV('stock')">Export Stock CSV</button>
- </div>
-</section>
-
-</main>
-</div>
-
-<div class="toast hidden" id="toast"></div>
+<div class="toast" id="toast"></div>
 
 <script>
-/* DATA */
-const $=id=>document.getElementById(id);
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const dateKey=value=>{
- const d=new Date(value);
- return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const $ = id => document.getElementById(id);
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const today = () => new Date().toLocaleDateString('en-CA');
+const monthKey = date => date.slice(0,7);
+const dateLabel = date => new Date(date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+
+let data = {
+  profile:null,
+  stock:[],
+  sales:[],
+  credits:[]
 };
-const monthKey=value=>{
- const d=new Date(value);
- return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-};
-const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let db={stock:[],sales:[],credits:[]};
-let toastTimer;
 
 function loadData(){
- try{
-  const old=JSON.parse(localStorage.getItem('greengrocerDB')||'{}');
-  db.stock=Array.isArray(old.stock)?old.stock:[];
-  db.sales=Array.isArray(old.sales)?old.sales:[];
-  db.credits=Array.isArray(old.credits)?old.credits:[];
- }catch(e){db={stock:[],sales:[],credits:[]}}
+  try{
+    const saved = JSON.parse(localStorage.getItem('greengrocer_data'));
+    if(saved) data = {...data,...saved};
+  }catch(e){console.error('Could not load saved data',e)}
 }
 function saveData(){
- localStorage.setItem('greengrocerDB',JSON.stringify(db));
- refreshAll();
+  localStorage.setItem('greengrocer_data',JSON.stringify(data));
 }
 function toast(message){
- const el=$('toast');
- el.textContent=message;
- el.classList.remove('hidden');
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.classList.add('hidden'),3500);
+  const el=$('toast');
+  el.textContent=message;
+  el.style.display='block';
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.style.display='none',3000);
 }
 
-/* LOGIN */
-function register(){
- const name=$('regName').value.trim();
- const email=$('regEmail').value.trim();
- const mobile=$('regMobile').value.trim();
- if(!name){$('loginError').textContent='Enter your full name.';return}
- if(!/^\d{10}$/.test(mobile)){
-  $('loginError').textContent='Incorrect mobile number. Enter exactly 10 digits.';return;
- }
- if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  $('loginError').textContent='Enter a valid email address.';return;
- }
- localStorage.setItem('greengrocerUser',JSON.stringify({name,email,mobile}));
- startApp();
+function register(event){
+  event.preventDefault();
+  const name=$('regName').value.trim();
+  const email=$('regEmail').value.trim();
+  const mobile=$('regMobile').value.trim();
+
+  if(!name){
+    $('loginError').textContent='Please enter your full name.';
+    return;
+  }
+  if(!/^\d{10}$/.test(mobile)){
+    $('loginError').textContent='Incorrect mobile number. Enter exactly 10 digits.';
+    return;
+  }
+
+  data.profile={name,email,mobile};
+  saveData();
+  startApp();
 }
 function startApp(){
- let user=null;
- try{user=JSON.parse(localStorage.getItem('greengrocerUser')||'null')}catch(e){}
- if(user){
+  if(!data.profile){
+    $('login').style.display='flex';
+    $('app').style.display='none';
+    return;
+  }
   $('login').style.display='none';
-  $('profileName').textContent=user.name;
-  $('avatar').textContent=user.name.charAt(0).toUpperCase();
-  $('greeting').textContent='Welcome, '+user.name+'!';
- }else{$('login').style.display='grid'}
- $('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- loadData();
- refreshAll();
+  $('app').style.display='block';
+  $('profileName').textContent=data.profile.name;
+  $('greeting').textContent='Welcome, '+data.profile.name+'!';
+  $('avatar').textContent=data.profile.name.charAt(0).toUpperCase();
+  $('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('historyDate').value=today();
+  refreshAll();
 }
 
-/* NAVIGATION */
-function go(page,button){
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
- $('page-'+page).classList.add('active');
- document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
- if(button)button.classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
- if(page==='sales')renderSalesViews();
- if(page==='stock')renderStock();
- if(page==='reports')renderReports();
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
+  if(page==='sales') renderSalesViews();
+  if(page==='stock') renderStock();
+  if(page==='udhaar') renderCredits();
+  if(page==='reports') renderReports();
 }
 
-/* STOCK */
-function addStock(){
- const name=$('stockName').value.trim();
- const qty=Number($('stockQty').value);
- const cost=Number($('stockCost').value||0);
- if(!name||!Number.isInteger(qty)||qty<=0||cost<0||!Number.isFinite(cost)){
-  toast('Enter a product name and valid quantity.');return;
- }
- let item=db.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());
- if(item){item.qty+=qty;if(cost>0)item.cost=cost}
- else db.stock.push({id:String(Date.now()),name,qty,cost});
- $('stockName').value='';
- $('stockQty').value='';
- $('stockCost').value='';
- saveData();
- toast('Stock added successfully.');
+function addStock(event){
+  event.preventDefault();
+  const name=$('stockName').value.trim();
+  const qty=Number($('stockQty').value);
+  const cost=Number($('stockCost').value);
+
+  if(!name || !Number.isInteger(qty) || qty<1 || !Number.isFinite(cost) || cost<0){
+    toast('Enter valid stock details.');
+    return;
+  }
+
+  let item=data.stock.find(p=>p.name.toLowerCase()===name.toLowerCase());
+  if(item){
+    item.qty+=qty;
+    item.cost=cost;
+  }else{
+    data.stock.push({name,qty,cost});
+  }
+  saveData();
+  $('stockName').value='';
+  $('stockQty').value='';
+  $('stockCost').value='';
+  refreshAll();
+  toast('Stock saved successfully!');
 }
-function removeStock(id){
- if(!confirm('Remove this product from inventory?'))return;
- db.stock=db.stock.filter(x=>x.id!==id);
- saveData();
+
+function recordSale(event){
+  event.preventDefault();
+  const name=$('saleProduct').value.trim();
+  const qty=Number($('saleQty').value);
+  const amount=Number($('saleAmount').value);
+
+  if(!name || !Number.isInteger(qty) || qty<1 || !Number.isFinite(amount) || amount<=0){
+    toast('Enter valid sale details.');
+    return;
+  }
+
+  const item=data.stock.find(p=>p.name.toLowerCase()===name.toLowerCase());
+
+  if(!item){
+    toast('No stock available for this exact product name.');
+    return;
+  }
+  if(item.qty<qty){
+    toast('Only '+item.qty+' units available. Sale not recorded.');
+    return;
+  }
+
+  item.qty-=qty;
+  data.sales.push({
+    id:Date.now()+'-'+Math.random().toString(36).slice(2,7),
+    product:item.name,
+    qty,
+    amount,
+    date:new Date().toISOString()
+  });
+
+  saveData();
+  $('saleProduct').value='';
+  $('saleQty').value='';
+  $('saleAmount').value='';
+  refreshAll();
+  toast('Sale recorded and stock updated!');
 }
+
 function renderStock(){
- $('stockTable').innerHTML=db.stock.map(x=>`
- <tr>
- <td><b>${safe(x.name)}</b></td>
- <td>${x.qty}</td>
- <td>${money(x.cost)}</td>
- <td><span class="pill ${x.qty===0?'out':x.qty<=5?'low':''}">${x.qty===0?'Out of stock':x.qty<=5?'Low stock':'In stock'}</span></td>
- <td><button class="btn danger" onclick="removeStock('${x.id}')" style="padding:6px 9px;font-size:10px">Remove</button></td>
- </tr>`).join('')||'<tr><td colspan="5" class="empty">No products added yet.</td></tr>';
- $('productList').innerHTML=db.stock.map(x=>`<option value="${safe(x.name)}"></option>`).join('');
- renderPrediction();
+  $('stockTable').innerHTML=data.stock.length
+    ?data.stock.map(p=>`<tr>
+      <td>${escapeHTML(p.name)}</td>
+      <td>${p.qty}</td>
+      <td>${money(p.cost)}</td>
+      <td><span class="badge">${p.qty<=5?'Low Stock':'Available'}</span></td>
+    </tr>`).join('')
+    :'<tr><td colspan="4" class="empty">No stock added yet.</td></tr>';
+
+  $('productList').innerHTML=data.stock.map(p=>
+    `<option value="${escapeHTML(p.name)}">`).join('');
+
+  renderPrediction();
 }
 
-/* SALES: STOCK VALIDATION AND AUTOMATIC STOCK REDUCTION */
-function recordSale(product,quantity,total){
- const name=(product??$('saleProduct').value).trim();
- const qty=Number(quantity??$('saleQty').value);
- const amount=Number(total??$('saleAmount').value);
-
- if(!name||!Number.isInteger(qty)||qty<=0||!Number.isFinite(amount)||amount<=0){
-  toast('Enter a product, quantity and valid total price.');return false;
- }
-
- const item=db.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());
-
- if(!item){
-  const msg='No stock available for "'+name+'". This exact product was not found in your inventory.';
-  toast(msg);aiReply(msg);return false;
- }
-
- if(item.qty<qty){
-  const msg='Only '+item.qty+' '+item.name+' available in stock. You requested '+qty+'. Sale was not recorded.';
-  toast(msg);aiReply(msg);return false;
- }
-
- item.qty-=qty;
-
- db.sales.unshift({
-  id:String(Date.now()+Math.random()),
-  name:item.name,
-  qty:qty,
-  amount:amount,
-  unit:amount/qty,
-  at:new Date().toISOString()
- });
-
- $('saleProduct').value='';
- $('saleQty').value='';
- $('saleAmount').value='';
-
- saveData();
- toast('Sale saved. Remaining '+item.name+' stock: '+item.qty);
- aiReply('Sale recorded successfully. '+qty+' '+item.name+' sold for '+money(amount)+'. Remaining stock: '+item.qty+'.');
- return true;
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
 }
 
-/* SALES VIEWS */
-function salesTab(tab,button){
- document.querySelectorAll('.sales-view').forEach(x=>x.classList.add('hidden'));
- $('sales-'+tab).classList.remove('hidden');
- document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
- button.classList.add('active');
- renderSalesViews();
+function salesTab(tab){
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.tab===tab);
+  });
+  ['daily','monthly','datewise','all'].forEach(t=>{
+    $('sales-'+t).classList.toggle('hidden',t!==tab);
+  });
+  renderSalesViews();
 }
+
+function saleDate(s){
+  return new Date(s.date).toLocaleDateString('en-CA');
+}
+function saleTime(s){
+  return new Date(s.date).toLocaleString('en-IN',{
+    day:'2-digit',month:'short',year:'numeric',
+    hour:'2-digit',minute:'2-digit'
+  });
+}
+function makeSalesRows(sales){
+  if(!sales.length)return '<tr><td colspan="4" class="empty">No sales found.</td></tr>';
+  return sales.slice().reverse().map(s=>`<tr>
+    <td>${escapeHTML(s.product)}</td>
+    <td>${s.qty}</td>
+    <td>${money(s.amount)}</td>
+    <td>${saleTime(s)}</td>
+  </tr>`).join('');
+}
+
 function renderSalesViews(){
- renderDailySales();
- renderMonthlySales();
- renderDateHistory();
- renderAllSales();
-}
-function renderDailySales(){
- const today=dateKey(new Date());
- const todayList=db.sales.filter(x=>dateKey(x.at)===today);
- $('dailyCount').textContent=todayList.length;
- $('dailyRevenue').textContent=money(todayList.reduce((a,x)=>a+x.amount,0));
+  const daily=data.sales.filter(s=>saleDate(s)===today());
+  $('dailyCount').textContent=daily.length;
+  $('dailyRevenue').textContent=money(daily.reduce((a,s)=>a+s.amount,0));
+  $('dailyTable').innerHTML=makeSalesRows(daily);
 
- const groups={};
- db.sales.forEach(s=>{
-  const key=dateKey(s.at);
-  if(!groups[key])groups[key]=[];
-  groups[key].push(s);
- });
+  const groups={};
+  data.sales.forEach(s=>{
+    const key=monthKey(saleDate(s));
+    if(!groups[key])groups[key]=[];
+    groups[key].push(s);
+  });
 
- const rows=Object.entries(groups).sort((a,b)=>b[0].localeCompare(a[0]));
- $('dailyTable').innerHTML=rows.map(([day,list])=>{
-  const revenue=list.reduce((a,x)=>a+x.amount,0);
-  const units=list.reduce((a,x)=>a+x.qty,0);
-  return `<tr>
-   <td>${day}</td><td>${list.length}</td><td>${units}</td><td><b>${money(revenue)}</b></td>
-   <td><button class="btn light" onclick="openDate('${day}')">View</button></td>
-  </tr>`;
- }).join('')||'<tr><td colspan="5" class="empty">No daily sales recorded yet.</td></tr>';
+  const months=Object.keys(groups).sort().reverse();
+  $('monthCount').textContent=data.sales.length;
+  $('monthRevenue').textContent=money(data.sales.reduce((a,s)=>a+s.amount,0));
+  $('monthlyTable').innerHTML=months.length?months.map(m=>{
+    const list=groups[m];
+    const total=list.reduce((a,s)=>a+s.amount,0);
+    return `<tr>
+      <td>${new Date(m+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</td>
+      <td>${list.length}</td><td>${money(total)}</td>
+      <td><button class="small-btn" onclick="openMonth('${m}')">View</button></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="4" class="empty">No monthly sales yet.</td></tr>';
+
+  openDate();
+  $('allSalesTable').innerHTML=makeSalesRows(data.sales);
 }
-function renderMonthlySales(){
- const groups={};
- db.sales.forEach(s=>{
-  const key=monthKey(s.at);
-  if(!groups[key])groups[key]=[];
-  groups[key].push(s);
- });
- const rows=Object.entries(groups).sort((a,b)=>b[0].localeCompare(a[0]));
- $('monthCount').textContent=rows.length;
- $('monthRevenue').textContent=money(db.sales.reduce((a,x)=>a+x.amount,0));
- $('monthlyTable').innerHTML=rows.map(([month,list])=>{
-  const revenue=list.reduce((a,x)=>a+x.amount,0);
-  const units=list.reduce((a,x)=>a+x.qty,0);
-  return `<tr>
-   <td>${month}</td><td>${list.length}</td><td>${units}</td><td><b>${money(revenue)}</b></td>
-   <td><button class="btn light" onclick="openMonth('${month}')">View</button></td>
-  </tr>`;
- }).join('')||'<tr><td colspan="5" class="empty">No monthly sales recorded yet.</td></tr>';
+
+function openDate(){
+  const date=$('historyDate').value||today();
+  const list=data.sales.filter(s=>saleDate(s)===date);
+  $('historyCount').textContent=list.length+' transactions';
+  $('historyRevenue').textContent=money(list.reduce((a,s)=>a+s.amount,0));
+  $('historyTable').innerHTML=makeSalesRows(list);
 }
-function openDate(day){
- $('historyDate').value=day;
- salesTab('datewise',document.querySelector('[data-tab="datewise"]'));
- renderDateHistory();
-}
+
 function openMonth(month){
- salesTab('all',document.querySelector('[data-tab="all"]'));
- const list=db.sales.filter(s=>monthKey(s.at)===month);
- $('allSalesTable').innerHTML=makeSalesRows(list);
-}
-function renderDateHistory(){
- const chosen=$('historyDate').value;
- const list=chosen?db.sales.filter(s=>dateKey(s.at)===chosen):[];
- $('historyCount').textContent=list.length;
- $('historyRevenue').textContent=money(list.reduce((a,x)=>a+x.amount,0));
- $('historyTable').innerHTML=list.length?list.map(s=>`
- <tr><td>${new Date(s.at).toLocaleTimeString('en-IN')}</td><td>${safe(s.name)}</td><td>${s.qty}</td><td>${money(s.unit)}</td><td>${money(s.amount)}</td></tr>
- `).join(''):'<tr><td colspan="5" class="empty">Choose a date to see its sales history.</td></tr>';
-}
-function makeSalesRows(list){
- return list.map(s=>`
- <tr><td>${new Date(s.at).toLocaleString('en-IN')}</td><td>${safe(s.name)}</td><td>${s.qty}</td><td>${money(s.unit)}</td><td><b>${money(s.amount)}</b></td></tr>
- `).join('')||'<tr><td colspan="5" class="empty">No sales recorded yet.</td></tr>';
-}
-function renderAllSales(){
- $('allSalesTable').innerHTML=makeSalesRows(db.sales);
+  salesTab('all');
+  const list=data.sales.filter(s=>monthKey(saleDate(s))===month);
+  $('allSalesTable').innerHTML=makeSalesRows(list);
+  toast('Showing sales for '+month);
 }
 
-/* STOCK PREDICTION */
 function renderPrediction(){
- if(!db.stock.length){
-  $('forecast').innerHTML='<div class="forecast-item">Add stock and record sales to generate predictions.</div>';
-  return;
- }
- $('forecast').innerHTML=db.stock.map(p=>{
-  const cutoff=Date.now()-30*24*60*60*1000;
-  const sold=db.sales.filter(s=>
-   s.name.toLowerCase()===p.name.toLowerCase() &&
-   new Date(s.at).getTime()>=cutoff
-  ).reduce((a,s)=>a+s.qty,0);
-  const daily=sold/30;
-  let message;
-  if(p.qty===0)message='Out of stock. Restock immediately.';
-  else if(sold===0)message='No recent sales data. Continue monitoring.';
-  else{
-   const days=Math.floor(p.qty/daily);
-   message=days<=7?'May run out in approximately '+days+' days. Consider reordering.':'Estimated '+days+' days of stock remaining.';
-  }
-  return `<div class="forecast-item"><b>${safe(p.name)} — ${p.qty} units</b>${message}<br><span class="muted">30-day sales: ${sold} units</span></div>`;
- }).join('');
+  const last30=new Date();
+  last30.setDate(last30.getDate()-30);
+  const recent=data.sales.filter(s=>new Date(s.date)>=last30);
+  $('forecast').innerHTML=data.stock.length?data.stock.map(p=>{
+    const sold=recent.filter(s=>s.product.toLowerCase()===p.name.toLowerCase())
+      .reduce((a,s)=>a+s.qty,0);
+    const perDay=sold/30;
+    const days=perDay>0?Math.floor(p.qty/perDay):null;
+    let message=days===null?'Not enough sales history to estimate.':
+      days===0?'Stock may run out today.':
+      'Estimated remaining stock: '+days+' days.';
+    return `<p><strong>${escapeHTML(p.name)}</strong> — ${p.qty} units.
+      <span class="muted">${message}</span></p>`;
+  }).join(''):'<p class="empty">Add stock to see estimates.</p>';
 }
 
-/* UDHAAR */
-function addCredit(){
- const name=$('creditName').value.trim();
- const mobile=$('creditMobile').value.trim();
- const amount=Number($('creditAmount').value);
- if(!name||!Number.isFinite(amount)||amount<=0){toast('Enter customer name and valid amount.');return}
- if(mobile&&!/^\d{10}$/.test(mobile)){toast('Mobile number must contain exactly 10 digits.');return}
- db.credits.push({id:String(Date.now()),name,mobile,amount});
- $('creditName').value=$('creditMobile').value=$('creditAmount').value='';
- saveData();
- toast('Customer credit added.');
+function addCredit(event){
+  event.preventDefault();
+  const name=$('creditName').value.trim();
+  const mobile=$('creditMobile').value.trim();
+  const amount=Number($('creditAmount').value);
+
+  if(!/^\d{10}$/.test(mobile)){
+    toast('Enter a valid 10-digit mobile number.');
+    return;
+  }
+  if(!name || !Number.isFinite(amount) || amount<=0){
+    toast('Enter valid customer and credit details.');
+    return;
+  }
+
+  data.credits.push({
+    id:Date.now()+'-'+Math.random().toString(36).slice(2,7),
+    name,mobile,amount,paid:0
+  });
+  saveData();
+  $('creditName').value='';
+  $('creditMobile').value='';
+  $('creditAmount').value='';
+  refreshAll();
+  toast('Udhaar entry added.');
 }
+
 function repay(id){
- const c=db.credits.find(x=>x.id===id);
- if(!c)return;
- const amount=Number(prompt('Enter repayment amount. Balance: '+money(c.amount)));
- if(!Number.isFinite(amount)||amount<=0)return;
- if(amount>c.amount){toast('Repayment cannot exceed the balance.');return}
- c.amount-=amount;
- if(c.amount===0)db.credits=db.credits.filter(x=>x.id!==id);
- saveData();
-}
-function renderCredits(){
- $('creditTable').innerHTML=db.credits.map(c=>`
- <tr><td>${safe(c.name)}</td><td>${safe(c.mobile||'—')}</td><td><b>${money(c.amount)}</b></td>
- <td><button class="btn light" onclick="repay('${c.id}')">Repayment</button></td></tr>
- `).join('')||'<tr><td colspan="4" class="empty">No customer credit records.</td></tr>';
-}
-
-/* DASHBOARD AND REPORTS */
-function refreshAll(){
- const today=dateKey(new Date());
- const todays=db.sales.filter(s=>dateKey(s.at)===today);
- $('dashToday').textContent=money(todays.reduce((a,s)=>a+s.amount,0));
- $('dashSaleCount').textContent=todays.length+' transactions';
- $('dashProducts').textContent=db.stock.length;
- $('dashLow').textContent=db.stock.filter(s=>s.qty<=5).length;
- $('dashCredit').textContent=money(db.credits.reduce((a,c)=>a+c.amount,0));
- $('recentSales').innerHTML=db.sales.slice(0,5).map(s=>`
- <tr><td>${safe(s.name)}</td><td>${s.qty}</td><td>${money(s.amount)}</td>
- <td>${new Date(s.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</td></tr>
- `).join('')||'<tr><td colspan="4" class="empty">Your sales will appear here.</td></tr>';
- renderStock();
- renderCredits();
- renderSalesViews();
- renderReports();
-}
-function renderReports(){
- $('reportRevenue').textContent=money(db.sales.reduce((a,s)=>a+s.amount,0));
- $('reportTransactions').textContent=db.sales.length;
- $('reportUnits').textContent=db.sales.reduce((a,s)=>a+s.qty,0);
- $('reportInventory').textContent=db.stock.reduce((a,s)=>a+s.qty,0);
- const daily={},monthly={};
- db.sales.forEach(s=>{
-  const d=dateKey(s.at),m=monthKey(s.at);
-  if(!daily[d])daily[d]={count:0,total:0};
-  daily[d].count++;daily[d].total+=s.amount;
-  if(!monthly[m])monthly[m]={count:0,total:0};
-  monthly[m].count++;monthly[m].total+=s.amount;
- });
- $('reportDaily').innerHTML=Object.entries(daily).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,x])=>
-  `<tr><td>${d}</td><td>${x.count}</td><td>${money(x.total)}</td></tr>`
- ).join('')||'<tr><td colspan="3" class="empty">No sales yet.</td></tr>';
- $('reportMonthly').innerHTML=Object.entries(monthly).sort((a,b)=>b[0].localeCompare(a[0])).map(([m,x])=>
-  `<tr><td>${m}</td><td>${x.count}</td><td>${money(x.total)}</td></tr>`
- ).join('')||'<tr><td colspan="3" class="empty">No sales yet.</td></tr>';
-}
-
-/* SHOP AI */
-function aiReply(message){
- const b=document.createElement('div');
- b.className='bubble';b.textContent=message;
- $('chatLog').appendChild(b);
- $('chatLog').scrollTop=$('chatLog').scrollHeight;
-}
-function userBubble(message){
- const b=document.createElement('div');
- b.className='bubble user';b.textContent=message;
- $('chatLog').appendChild(b);
- $('chatLog').scrollTop=$('chatLog').scrollHeight;
-}
-function sendAI(){
- const text=$('aiInput').value.trim();
- if(!text)return;
- $('aiInput').value='';
- userBubble(text);
- handleAI(text);
-}
-function handleAI(raw){
- const l=raw.trim().toLowerCase();
-
- /* Navigation commands */
- const navigation=[
-  ['dashboard',['dashboard','home','overview']],
-  ['sales',['sales','sale','daily sales','monthly sales','sales history']],
-  ['stock',['stock','inventory','products','prediction']],
-  ['udhaar',['udhaar','credit','customer credit']],
-  ['reports',['reports','report','revenue']]
- ];
- for(const [page,words] of navigation){
-  if(words.some(w=>l==='open '+w||l==='show '+w||l==='go to '+w||l===w)){
-   go(page);
-   aiReply('Opening '+page+'.');
-   return;
+  const item=data.credits.find(c=>c.id===id);
+  if(!item)return;
+  const remaining=item.amount-item.paid;
+  const value=prompt('Enter repayment amount. Outstanding: '+money(remaining));
+  if(value===null)return;
+  const amount=Number(value);
+  if(!Number.isFinite(amount)||amount<=0||amount>remaining){
+    toast('Enter a valid amount up to '+money(remaining));
+    return;
   }
- }
-
- /* Daily, monthly and date-wise voice navigation */
- if(l.includes('daily sales')||l.includes('show daily')){
-  go('sales');
-  salesTab('daily',document.querySelector('[data-tab="daily"]'));
-  aiReply('Here are your daily sales records.');
-  return;
- }
- if(l.includes('monthly sales')||l.includes('show monthly')){
-  go('sales');
-  salesTab('monthly',document.querySelector('[data-tab="monthly"]'));
-  aiReply('Here are your monthly sales records.');
-  return;
- }
- if(l.includes('all sales')){
-  go('sales');
-  salesTab('all',document.querySelector('[data-tab="all"]'));
-  aiReply('Here is your complete sales history.');
-  return;
- }
-
- /* Sale command: sell 2 rice for 120 */
- const sale=l.match(/^(?:sell|sold|record sale(?: of)?)\s+(\d+)\s+(.+?)\s+for\s+(?:₹|rs\.?\s*)?([\d,]+(?:\.\d{1,2})?)$/i);
- if(sale){
-  recordSale(sale[2],Number(sale[1]),Number(sale[3].replace(/,/g,'')));
-  return;
- }
-
- /* Exact stock lookup */
- const stockQ=l.match(/(?:how many|quantity of|check stock of|stock of)\s+(.+?)(?:\s+(?:are left|left|available))?\??$/i);
- if(stockQ){
-  const name=stockQ[1].trim();
-  const item=db.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());
-  aiReply(item?item.name+': '+item.qty+' units available.':'No stock available for "'+name+'". No exact product was found.');
-  return;
- }
-
- if(l.includes('today')&&l.includes('sale')){
-  const list=db.sales.filter(s=>dateKey(s.at)===dateKey(new Date()));
-  aiReply('Today you have '+list.length+' transactions and sales of '+money(list.reduce((a,s)=>a+s.amount,0))+'.');
-  go('sales');
-  salesTab('daily',document.querySelector('[data-tab="daily"]'));
-  return;
- }
-
- if(l.includes('low stock')){
-  const list=db.stock.filter(x=>x.qty<=5);
-  aiReply(list.length?list.map(x=>x.name+' ('+x.qty+')').join(', '):'No low-stock products.');
-  go('stock');
-  return;
- }
-
- if(l.includes('predict')){
-  go('stock');
-  aiReply('I have opened Stock Prediction. It uses your inventory and the last 30 days of recorded sales.');
-  return;
- }
-
- aiReply('Try: Open Stock, Open Sales, Show Daily Sales, Show Monthly Sales, Show All Sales, Check stock of rice, or Sell 2 rice for 120.');
+  item.paid+=amount;
+  saveData();
+  refreshAll();
+  toast('Repayment recorded.');
 }
+
+function renderCredits(){
+  $('creditTable').innerHTML=data.credits.length?data.credits.map(c=>{
+    const remaining=c.amount-c.paid;
+    return `<tr>
+      <td>${escapeHTML(c.name)}</td>
+      <td>${escapeHTML(c.mobile)}</td>
+      <td>${money(c.amount)}</td>
+      <td>${money(remaining)}</td>
+      <td>${remaining>0?`<button class="small-btn" onclick="repay('${c.id}')">Repayment</button>`:'<span class="badge">Paid</span>'}</td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="5" class="empty">No Udhaar entries yet.</td></tr>';
+}
+
+function renderReports(){
+  const revenue=data.sales.reduce((a,s)=>a+s.amount,0);
+  const units=data.sales.reduce((a,s)=>a+s.qty,0);
+  const inventory=data.stock.reduce((a,p)=>a+p.qty,0);
+  $('reportRevenue').textContent=money(revenue);
+  $('reportTransactions').textContent=data.sales.length;
+  $('reportUnits').textContent=units;
+  $('reportInventory').textContent=inventory;
+
+  const daily={};
+  const monthly={};
+  data.sales.forEach(s=>{
+    const d=saleDate(s),m=monthKey(d);
+    daily[d]=(daily[d]||0)+s.amount;
+    monthly[m]=(monthly[m]||0)+s.amount;
+  });
+
+  $('reportDaily').innerHTML=Object.keys(daily).sort().reverse().map(d=>
+    `<p>${dateLabel(d)} — <strong>${money(daily[d])}</strong></p>`
+  ).join('')||'<p class="empty">No sales recorded yet.</p>';
+
+  $('reportMonthly').innerHTML=Object.keys(monthly).sort().reverse().map(m=>
+    `<p>${new Date(m+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
+    — <strong>${money(monthly[m])}</strong></p>`
+  ).join('')||'<p class="empty">No monthly sales yet.</p>';
+}
+
+function refreshAll(){
+  const daySales=data.sales.filter(s=>saleDate(s)===today());
+  $('dashToday').textContent=money(daySales.reduce((a,s)=>a+s.amount,0));
+  $('dashSaleCount').textContent=daySales.length;
+  $('dashProducts').textContent=data.stock.length;
+  $('dashLow').textContent=data.stock.filter(p=>p.qty<=5).length;
+  $('dashCredit').textContent=money(data.credits.reduce((a,c)=>a+c.amount-c.paid,0));
+  $('recentSales').innerHTML=makeSalesRows(data.sales.slice(-5));
+  renderStock();
+  renderSalesViews();
+  renderCredits();
+  renderReports();
+}
+
+function exportCSV(){
+  const rows=[['Product','Quantity','Amount','Date and Time']];
+  data.sales.forEach(s=>rows.push([s.product,s.qty,s.amount,saleTime(s)]));
+  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='GreenGrocer-Sales.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* SHOP AI: basic command-based assistant */
+function addMessage(message,type){
+  const el=document.createElement('div');
+  el.className='message '+type;
+  el.textContent=message;
+  $('chatLog').appendChild(el);
+  $('chatLog').scrollTop=$('chatLog').scrollHeight;
+}
+function userBubble(message){addMessage(message,'user')}
+function aiReply(message){addMessage(message,'bot')}
+
+function sendAI(){
+  const input=$('aiInput');
+  const text=input.value.trim();
+  if(!text)return;
+  input.value='';
+  userBubble(text);
+  handleAI(text);
+}
+
+function handleAI(command){
+  const q=command.toLowerCase();
+
+  if(q.includes('open dashboard')||q==='dashboard'){
+    go('dashboard');aiReply('Opening your Dashboard.');return;
+  }
+  if(q.includes('open stock')||q.includes('show stock')){
+    go('stock');aiReply('Here is your current Stock section.');return;
+  }
+  if(q.includes('open sales')||q.includes('show sales')){
+    go('sales');salesTab('all');aiReply('Opening your Sales ledger.');return;
+  }
+  if(q.includes('daily sales')||q.includes('today sales')){
+    go('sales');salesTab('daily');
+    aiReply('Here are your daily sales. Revenue: '+$('dailyRevenue').textContent);return;
+  }
+  if(q.includes('monthly sales')||q.includes('this month sales')){
+    go('sales');salesTab('monthly');
+    aiReply('Here is your monthly sales summary.');return;
+  }
+  if(q.includes('date wise')||q.includes('date-wise')||q.includes('history')){
+    go('sales');salesTab('datewise');
+    aiReply('Select a date to view its sales history.');return;
+  }
+  if(q.includes('open udhaar')||q.includes('open credit')){
+    go('udhaar');aiReply('Opening your Udhaar ledger.');return;
+  }
+  if(q.includes('open reports')||q.includes('show reports')){
+    go('reports');aiReply('Here are your business reports.');return;
+  }
+  if(q.includes('how many products')||q.includes('total products')){
+    aiReply('You currently have '+data.stock.length+' different products in your stock.');return;
+  }
+  if(q.includes('low stock')){
+    const low=data.stock.filter(p=>p.qty<=5);
+    aiReply(low.length? 'Low stock items: '+low.map(p=>p.name+' ('+p.qty+')').join(', '):'You have no low-stock items currently.');return;
+  }
+  if(q.includes('total revenue')||q.includes('total sales')){
+    const total=data.sales.reduce((a,s)=>a+s.amount,0);
+    aiReply('Your recorded total sales revenue is '+money(total)+'.');return;
+  }
+  if(q.includes('help')){
+    aiReply('Try these commands:\n• Open Dashboard\n• Open Stock\n• Open Sales\n• Show Daily Sales\n• Show Monthly Sales\n• Show Date-wise History\n• Open Udhaar\n• Open Reports\n• Show Low Stock\n• Total Revenue');return;
+  }
+  aiReply('I can help with shop information and navigation. Try saying "help" to see the available commands.');
+}
+
 function listenAI(){
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){toast('Voice recognition is not supported here. Please use Chrome.');return}
- const recognition=new Speech();
- recognition.lang='en-IN';
- recognition.interimResults=false;
- recognition.onstart=()=>toast('Listening. Speak your command.');
- recognition.onerror=()=>toast('Could not hear you. Please try again.');
- recognition.onresult=e=>{
-  $('aiInput').value=e.results[0][0].transcript;
-  sendAI();
- };
- recognition.start();
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+    $('aiStatus').textContent='Speech recognition is not supported in this browser. Try Chrome.';
+    return;
+  }
+  const recognition=new SpeechRecognition();
+  recognition.lang='en-IN';
+  recognition.interimResults=false;
+  recognition.onstart=()=> $('aiStatus').textContent='Listening...';
+  recognition.onresult=e=>{
+    $('aiInput').value=e.results[0][0].transcript;
+    sendAI();
+    $('aiStatus').textContent='Voice command received.';
+  };
+  recognition.onerror=()=> $('aiStatus').textContent='Microphone error. Check browser permission.';
+  recognition.onend=()=> $('aiStatus').textContent='Voice input ready.';
+  recognition.start();
 }
 
-/* CSV EXPORT */
-function exportCSV(type){
- let rows=type==='stock'
-  ?[['Product','Quantity','Unit Cost'],...db.stock.map(x=>[x.name,x.qty,x.cost])]
-  :[['Date & Time','Product','Quantity','Unit Price','Total'],...db.sales.map(x=>[new Date(x.at).toLocaleString(),x.name,x.qty,x.unit,x.amount])];
- const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
- const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
- const a=document.createElement('a');
- a.href=url;a.download='greengrocer-'+type+'.csv';a.click();
- URL.revokeObjectURL(url);
-}
-
-/* START */
+loadData();
 startApp();
 </script>
 </body>
